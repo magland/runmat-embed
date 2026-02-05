@@ -1,5 +1,7 @@
 # runmat-embed
 
+> ⚠️ **Early Stage & Experimental** - This project is in very early development and should be considered experimental.
+
 An embeddable web application for running MATLAB code in the browser using RunMat.
 
 ## Overview

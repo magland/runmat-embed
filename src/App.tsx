@@ -51,10 +51,13 @@ function App() {
   const { isLoading, isExecuting, error: runmatError, execute, gpuStatus } = useRunMat();
 
   const handleRun = async () => {
+    // Clear console output before running
+    setOutputs([]);
+    
     const result = await execute(code);
     
     if (result) {
-      setOutputs((prev) => [...prev, result]);
+      setOutputs([result]);
       // Auto-switch to console tab
       setTabValue(1);
     }
@@ -67,20 +70,22 @@ function App() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
       {/* App Bar */}
-      <AppBar position="static" sx={{ bgcolor: '#1976d2' }}>
-        <Toolbar>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+      <AppBar position="static" sx={{ bgcolor: 'grey.200', boxShadow: 1 }}>
+        <Toolbar variant="dense" sx={{ minHeight: 40 }}>
+          <Typography variant="body2" component="div" sx={{ flexGrow: 1, color: 'text.secondary', fontWeight: 500 }}>
             RunMat Embed
           </Typography>
-          <Typography variant="caption" sx={{ mr: 2, opacity: 0.9 }}>
+          <Typography variant="caption" sx={{ mr: 2, color: 'text.secondary', opacity: 0.7 }}>
             {isLoading ? 'Loading...' : gpuStatus}
           </Typography>
           <Button
             variant="contained"
+            size="small"
             color="success"
-            startIcon={isExecuting ? <CircularProgress size={20} color="inherit" /> : <PlayIcon />}
+            startIcon={isExecuting ? <CircularProgress size={16} color="inherit" /> : <PlayIcon />}
             onClick={handleRun}
             disabled={isLoading || isExecuting}
+            sx={{ textTransform: 'none' }}
           >
             {isExecuting ? 'Running...' : 'Run'}
           </Button>
