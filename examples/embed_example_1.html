@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RunMat Embed Example 1</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+</style>
+
+<!-- Load the runmat-embed web component -->
+<script src="https://magland.github.io/runmat-embed/runmat-embed.js"></script>
+</head>
+
+<body>
+<div class="container">
+<h1>RunMat Embed Example 1</h1>
+<p>
+Here's an example of embedding RunMat in an HTML page.
+</p>
+
+<runmat-embed>
+<iframe width="100%" height="500" frameborder="0"></iframe>
+<script type="text/plain" class="matlab-script">
+% Simple linear algebra example
+A = [1, 2, 3; 4, 5, 6; 7, 8, 9];
+b = [1; 2; 3];
+
+disp('Matrix A:')
+disp(A)
+
+disp('Vector b:')
+disp(b)
+
+% Matrix-vector multiplication
+c = A * b;
+disp('A * b =')
+disp(c)
+</script>
+</runmat-embed>
+
+<p>
+  You can have multiple such blocks on the same page, each with its own
+  MATLAB script.
+</p>
+
+<!-- Second example -->
+<runmat-embed>
+<iframe width="100%" height="600"></iframe>
+<script type="text/plain" class="matlab-script">
+% Fibonacci sequence
+n = 15;
+fib = zeros(1, n);
+fib(1) = 1;
+fib(2) = 1;
+
+for i = 3:n
+    fib(i) = fib(i-1) + fib(i-2);
+end
+
+disp(['First ', num2str(n), ' Fibonacci numbers:'])
+disp(fib)
+disp(['Sum: ', num2str(sum(fib))])
+disp(['Mean: ', num2str(mean(fib))])
+</script>
+</runmat-embed>
+
+</div>
+</body>
+</html>

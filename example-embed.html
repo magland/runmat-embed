@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RunMat Embed Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #1976d2;
+        }
+        .example {
+            margin: 20px 0;
+        }
+        .iframe-container {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>RunMat Embed Example</h1>
+    
+    <p>This page demonstrates how to embed the runmat-embed application in your documentation.</p>
+
+    <div class="example">
+        <h2>Example 1: Default Script</h2>
+        <p>Embedding without any script parameter will show the default example:</p>
+        <div class="iframe-container">
+            <iframe src="http://localhost:5173/"></iframe>
+        </div>
+        <pre><code>&lt;iframe 
+  src="http://localhost:5173/"
+  width="100%"
+  height="600"
+  frameborder="0"
+&gt;&lt;/iframe&gt;</code></pre>
+    </div>
+
+    <div class="example">
+        <h2>Example 2: Custom Script</h2>
+        <p>You can pass a base64-encoded script via the <code>script</code> query parameter:</p>
+        <div class="iframe-container">
+            <iframe id="custom-iframe"></iframe>
+        </div>
+        <pre><code>&lt;iframe 
+  src="http://localhost:5173/?script=BASE64_ENCODED_SCRIPT"
+  width="100%"
+  height="600"
+  frameborder="0"
+&gt;&lt;/iframe&gt;</code></pre>
+        
+        <h3>How to encode your script:</h3>
+        <pre><code>// JavaScript
+const script = `x = 1:10;
+y = sin(x);
+disp(y)`;
+
+const encoded = btoa(script);
+const url = `http://localhost:5173/?script=${encoded}`;
+</code></pre>
+    </div>
+
+    <script>
+        // Example: Dynamically create an iframe with a custom script
+        const customScript = `% Custom MATLAB Example
+% Compute Fibonacci numbers
+
+n = 10;
+fib = zeros(1, n);
+fib(1) = 1;
+fib(2) = 1;
+
+for i = 3:n
+    fib(i) = fib(i-1) + fib(i-2);
+end
+
+disp('First 10 Fibonacci numbers:')
+disp(fib)
+disp(['Sum: ', num2str(sum(fib))])`;
+
+        const encoded = btoa(customScript);
+        const iframe = document.getElementById('custom-iframe');
+        iframe.src = `http://localhost:5173/?script=${encoded}`;
+    </script>
+</body>
+</html>
