@@ -136,11 +136,11 @@ function App() {
       >
         <Typography variant="caption" color="text.secondary">
           Powered by{' '}
-          <Link href="https://github.com/flatironinstitute/runmat" target="_blank" rel="noopener">
+          <Link href="https://runmat.org" target="_blank" rel="noopener">
             RunMat by Dystr
           </Link>
           {' | '}
-          <Link href="https://github.com/flatironinstitute/runmat/blob/main/LICENSE.md" target="_blank" rel="noopener">
+          <Link href="https://github.com/runmat-org/runmat/blob/main/LICENSE.md" target="_blank" rel="noopener">
             License
           </Link>
         </Typography>
